@@ -488,10 +488,14 @@ function placeBlock(event) {
   const item = hotbarItems[selectedSlot];
   if ((inventory[item] || 0) < 1) { setToast(`NO ${item.toUpperCase()} BLOCKS`); return; }
   const hit = getTarget();
-  if (!hit || hit.distance > 10) { setToast("AIM AT A SURFACE TO BUILD"); return; }
+  if (!hit || hit.distance > 24) { setToast("AIM AT A SURFACE TO BUILD"); return; }
   const normal = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
   const point = hit.point.clone().addScaledVector(normal, 1.02);
   const position = new THREE.Vector3(Math.round(point.x / 2) * 2, Math.max(1, Math.round(point.y / 2) * 2), Math.round(point.z / 2) * 2);
+  if (position.distanceTo(player.position.clone().add(new THREE.Vector3(0, 1, 0))) < 1.5) {
+    position.x = Math.round((player.position.x + Math.sin(playerRoot.rotation.y) * 3) / 2) * 2;
+    position.z = Math.round((player.position.z + Math.cos(playerRoot.rotation.y) * 3) / 2) * 2;
+  }
   if (position.distanceTo(player.position.clone().add(new THREE.Vector3(0, 1, 0))) < 1.5) { setToast("TOO CLOSE TO PLACE"); return; }
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), blockMaterials[selectedSlot]);
   mesh.position.copy(position); mesh.castShadow = true; mesh.receiveShadow = true; mesh.userData.materialIndex = selectedSlot;
