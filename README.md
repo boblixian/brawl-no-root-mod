@@ -43,6 +43,18 @@ The playable vertical slice includes a procedurally arranged city and outer dist
 
 The world and game systems are intentionally a starter-scale release, not a claim to reproduce the breadth of a commercial open-world title. Large-scale authored missions, full vehicle collision simulation, NPC dialogue, property ownership, crafting recipes and a complete 15-vehicle roster are not implemented yet.
 
+## Android APK
+
+The Android package uses the same Three.js game with a landscape layout and touch controls: left joystick for movement, right-side drag for camera, plus jump, enter/exit vehicle, mine and place buttons.
+
+```sh
+npm ci
+npm run android:sync
+npm run dist:android
+```
+
+The signed-independent release APK is generated at `android/app/build/outputs/apk/release/app-release-unsigned.apk`. Install it on Android 8.0+ by enabling installation from the downloading app or by transferring it through a file manager.
+
 ## Development
 
 ```sh

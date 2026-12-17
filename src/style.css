@@ -60,5 +60,20 @@ h1 span{color:var(--gold)}
 .inventory-panel p{font-size:10px;color:#9daaa6;margin:18px 0 0}
 #crosshair{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:13px;height:13px;pointer-events:none;opacity:.8}
 #crosshair i,#crosshair b{position:absolute;background:white;box-shadow:0 1px 3px #000}
+#mobile-controls{display:none}
+@media(pointer:coarse),(max-width:900px){
+  #mobile-controls{display:block;position:absolute;inset:0;pointer-events:none}
+  .joystick{position:absolute;left:24px;bottom:72px;width:112px;height:112px;border-radius:50%;border:2px solid rgba(255,255,255,.24);background:rgba(18,31,35,.44);pointer-events:auto;touch-action:none}
+  #joystick-knob{position:absolute;width:48px;height:48px;border-radius:50%;left:32px;top:32px;background:rgba(229,189,105,.78);border:2px solid rgba(255,255,255,.54);box-shadow:0 4px 16px #0005}
+  .touch-actions{position:absolute;right:20px;bottom:74px;width:152px;height:152px;pointer-events:none}
+  .touch-actions button{position:absolute;width:58px;height:58px;border-radius:50%;border:1px solid rgba(255,255,255,.34);background:rgba(18,31,35,.72);font-size:19px;font-weight:800;pointer-events:auto;touch-action:none;box-shadow:0 5px 18px #0005}
+  #touch-enter{left:47px;top:47px;color:#e5bd69}
+  #touch-jump{left:47px;top:-15px}
+  #touch-mine{left:-15px;top:47px}
+  #touch-place{left:109px;top:47px}
+  #hint{display:none}
+  #crosshair{width:9px;height:9px}.left-stack{top:74px}.mission-card{max-width:170px}
+  .bottom-hud{bottom:8px}
+}
 #crosshair i{width:1px;height:13px;left:6px}#crosshair b{height:1px;width:13px;top:6px}
 @media(max-width:700px){.topline{inset:14px 14px auto}.left-stack{top:72px;left:12px;width:170px}.mission-card{padding:10px}.mission-card b{font-size:16px}.mission-card span{font-size:9px}#minimap{width:120px;height:120px}.right-stack{right:12px;top:72px}.bottom-hud{bottom:12px}#hint{max-width:96vw;text-align:center;line-height:1.6}.title-card{margin:0 8vw}.clock{font-size:12px}}

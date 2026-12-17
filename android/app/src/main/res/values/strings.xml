@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Grand Theft Minecraft</string>
+    <string name="title_activity_main">Grand Theft Minecraft</string>
+    <string name="package_name">studio.gtm.openworld</string>
+    <string name="custom_url_scheme">studio.gtm.openworld</string>
+</resources>

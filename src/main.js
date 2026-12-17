@@ -67,6 +67,7 @@ let running = false, paused = false, inVehicle = false, vehicle = null, inventor
 let cameraYaw = Math.PI * 0.22, cameraPitch = 0.15, jumpSpeed = 0, onGround = true;
 let totalTime = 0, dayClock = 8, toastTimer = 0, autosaveTimer = 0, radioOn = false;
 let weatherCycle = 0, qualityHigh = true, questIndex = 0, wantedLevel = 0;
+const isTouchDevice = matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0;
 const player = { position: new THREE.Vector3(-5, 0, 0), speed: 0, health: 100, money: 2500 };
 const inventory = { Wood: 8, Stone: 5, Brick: 4, Sand: 4, "City Token": 0 };
 const questMarkers = [];
@@ -382,7 +383,7 @@ function startGame(continueSave = false) {
   running = true; paused = false;
   document.querySelector("#overlay").classList.add("hidden");
   document.querySelector("#hud").classList.remove("hidden");
-  renderer.domElement.requestPointerLock?.();
+  if (!isTouchDevice) renderer.domElement.requestPointerLock?.();
   setToast(continueSave ? "WELCOME BACK TO BLOCK CITY" : "WELCOME TO BLOCK CITY");
   updateHUD();
 }
@@ -408,7 +409,7 @@ function movePlayer(delta) {
   player.position.addScaledVector(direction, player.speed * delta);
   player.position.x = THREE.MathUtils.clamp(player.position.x, -SIZE / 2 + 3, SIZE / 2 - 3);
   player.position.z = THREE.MathUtils.clamp(player.position.z, -SIZE / 2 + 3, SIZE / 2 - 3);
-  if (keys.has("Space") && onGround && direction.lengthSq() > 0) { jumpSpeed = 7.5; onGround = false; }
+  if (keys.has("Space") && onGround) { jumpSpeed = 7.5; onGround = false; }
   player.position.y += jumpSpeed * delta;
   jumpSpeed -= 19 * delta;
   if (player.position.y <= 0) { player.position.y = 0; jumpSpeed = 0; onGround = true; }
@@ -609,16 +610,19 @@ document.querySelector("#hotbar").addEventListener("click", event => {
   if (button) { selectedSlot = Number(button.dataset.slot); updateHUD(); }
 });
 renderer.domElement.addEventListener("click", () => {
+  if (isTouchDevice) return;
   if (running && !paused && !inventoryOpen && document.pointerLockElement !== renderer.domElement) renderer.domElement.requestPointerLock?.();
 });
 renderer.domElement.addEventListener("mousedown", mineBlock);
 renderer.domElement.addEventListener("contextmenu", event => event.preventDefault());
 renderer.domElement.addEventListener("mouseup", placeBlock);
 document.addEventListener("pointerlockchange", () => {
+  if (isTouchDevice) return;
   if (document.pointerLockElement !== renderer.domElement && running && !paused && !inventoryOpen) paused = true;
   if (paused) document.querySelector("#pause-card").classList.remove("hidden");
 });
 document.addEventListener("mousemove", event => {
+  if (isTouchDevice) return;
   if (document.pointerLockElement !== renderer.domElement) return;
   cameraYaw -= event.movementX * 0.0025;
   cameraPitch = THREE.MathUtils.clamp(cameraPitch - event.movementY * 0.0018, -0.12, 0.72);
@@ -643,4 +647,77 @@ window.addEventListener("resize", () => {
   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight);
 });
 window.addEventListener("beforeunload", () => { if (running) saveGame(); });
+
+if (isTouchDevice) {
+  const joystick = document.querySelector("#joystick");
+  const knob = document.querySelector("#joystick-knob");
+  const joystickCodes = ["KeyW", "KeyS", "KeyA", "KeyD"];
+  let joystickPointer = null;
+
+  function updateJoystick(event) {
+    const rect = joystick.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    let dx = event.clientX - cx;
+    let dy = event.clientY - cy;
+    const length = Math.hypot(dx, dy);
+    const radius = rect.width * 0.34;
+    if (length > radius) { dx = dx / length * radius; dy = dy / length * radius; }
+    knob.style.transform = `translate(${dx}px, ${dy}px)`;
+    joystickCodes.forEach(code => keys.delete(code));
+    if (dy < -18) keys.add("KeyW");
+    if (dy > 18) keys.add("KeyS");
+    if (dx < -18) keys.add("KeyA");
+    if (dx > 18) keys.add("KeyD");
+  }
+
+  joystick.addEventListener("pointerdown", event => {
+    joystickPointer = event.pointerId;
+    joystick.setPointerCapture(event.pointerId);
+    updateJoystick(event);
+  });
+  joystick.addEventListener("pointermove", event => {
+    if (event.pointerId === joystickPointer) updateJoystick(event);
+  });
+  function resetJoystick(event) {
+    if (event.pointerId !== joystickPointer) return;
+    joystickPointer = null;
+    knob.style.transform = "";
+    joystickCodes.forEach(code => keys.delete(code));
+  }
+  joystick.addEventListener("pointerup", resetJoystick);
+  joystick.addEventListener("pointercancel", resetJoystick);
+
+  let lookPointer = null;
+  let lookX = 0;
+  let lookY = 0;
+  renderer.domElement.addEventListener("pointerdown", event => {
+    if (event.pointerType !== "touch" || event.clientX < innerWidth * 0.38) return;
+    lookPointer = event.pointerId;
+    lookX = event.clientX;
+    lookY = event.clientY;
+    renderer.domElement.setPointerCapture(event.pointerId);
+  });
+  renderer.domElement.addEventListener("pointermove", event => {
+    if (event.pointerId !== lookPointer) return;
+    cameraYaw -= (event.clientX - lookX) * 0.006;
+    cameraPitch = THREE.MathUtils.clamp(cameraPitch - (event.clientY - lookY) * 0.004, -0.12, 0.72);
+    lookX = event.clientX;
+    lookY = event.clientY;
+  });
+  function resetLook(event) {
+    if (event.pointerId === lookPointer) lookPointer = null;
+  }
+  renderer.domElement.addEventListener("pointerup", resetLook);
+  renderer.domElement.addEventListener("pointercancel", resetLook);
+
+  document.querySelector("#touch-jump").addEventListener("pointerdown", event => {
+    event.preventDefault();
+    keys.add("Space");
+  });
+  document.querySelector("#touch-jump").addEventListener("pointerup", () => keys.delete("Space"));
+  document.querySelector("#touch-enter").addEventListener("click", useVehicle);
+  document.querySelector("#touch-mine").addEventListener("click", () => mineBlock({ button: 0 }));
+  document.querySelector("#touch-place").addEventListener("click", () => placeBlock({ button: 2 }));
+}
 updateHUD();

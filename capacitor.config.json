@@ -1,0 +1,12 @@
+{
+  "appId": "studio.gtm.openworld",
+  "appName": "Grand Theft Minecraft",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#111a1e",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}
