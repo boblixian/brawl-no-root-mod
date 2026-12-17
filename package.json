@@ -1,0 +1,48 @@
+{
+  "name": "grand-theft-minecraft",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An original block-built open-world driving and building game.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "desktop": "electron .",
+    "dist:win": "npm run build && electron-builder --win nsis zip"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "electron": "45.8.1",
+    "electron-builder": "26.18.0",
+    "vite": "8.4.4"
+  },
+  "overrides": {
+    "tar": "8.1.9"
+  },
+  "main": "desktop/main.cjs",
+  "build": {
+    "appId": "studio.gtm.openworld",
+    "productName": "Grand Theft Minecraft",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "desktop/main.cjs",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

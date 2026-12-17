@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111a1e" />
+    <meta name="description" content="Explore, build and drive in a living block-built city." />
+    <link rel="icon" href="data:," />
+    <title>GTM — Block City</title>
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="overlay" class="screen">
+      <div class="title-card">
+        <p class="eyebrow">A BLOCK-BUILT OPEN WORLD</p>
+        <h1>GRAND THEFT<br /><span>MINECRAFT</span></h1>
+        <p class="subtitle">Build your own way through Block City.</p>
+        <div class="menu-buttons">
+          <button id="new-game" class="primary">START NEW GAME <span>↗</span></button>
+          <button id="continue-game">CONTINUE</button>
+        </div>
+        <p class="menu-note">Original world · Independent project · Autosaves locally</p>
+      </div>
+      <div id="pause-card" class="pause-card hidden">
+        <p class="eyebrow">BLOCK CITY</p><h2>PAUSED</h2>
+        <button id="resume" class="primary">RETURN TO GAME</button>
+        <button id="save-game">SAVE GAME</button>
+        <button id="quality-toggle">GRAPHICS: HIGH</button>
+      </div>
+    </div>
+    <div id="hud" class="hidden">
+      <div class="topline">
+        <div class="brand"><span class="brand-mark">G</span><div><b>GTM</b><small>BLOCK CITY</small></div></div>
+        <div id="district">DOWNTOWN</div>
+        <div class="clock"><span id="weather-icon">☀</span><span id="time">08:00</span><small id="weather">CLEAR</small></div>
+      </div>
+      <div class="left-stack">
+        <div class="mission-card"><small>ACTIVE JOB</small><b id="mission-title">A FRIEND IN NEED</b><span id="mission-copy">Find the blue marker in the park.</span><div class="mission-progress"><i></i></div></div>
+        <canvas id="minimap" width="160" height="160"></canvas>
+      </div>
+      <div class="right-stack">
+        <div class="money-card"><small>WALLET</small><b id="money">$ 2,500</b></div>
+        <div class="health-card"><span>♥</span><div><small>HEALTH</small><div class="health-track"><i></i></div></div></div>
+        <div id="wanted" class="wanted" aria-label="Wanted level">★★★★★</div>
+        <div id="vehicle-card" class="vehicle-card hidden"><small>VEHICLE</small><b id="vehicle-name">CITY RUNNER</b><span><i id="speed">0</i> km/h</span></div>
+      </div>
+      <div class="bottom-hud">
+        <div id="hotbar"></div>
+        <div id="hint">WASD MOVE <i>·</i> MOUSE LOOK <i>·</i> E ENTER/EXIT <i>·</i> CLICK MINE <i>·</i> RIGHT-CLICK BUILD <i>·</i> TAB INVENTORY <i>·</i> M MAP</div>
+      </div>
+      <div id="toast" class="toast"></div>
+      <div id="inventory" class="inventory hidden">
+        <div class="inventory-panel"><small>YOUR POCKETS</small><h2>INVENTORY</h2><div id="inventory-list"></div><p>Press TAB or ESC to close</p></div>
+      </div>
+      <div id="crosshair"><i></i><b></b></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
