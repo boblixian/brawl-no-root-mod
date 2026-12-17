@@ -1,6 +1,6 @@
 {
   "name": "grand-theft-minecraft",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "An original block-built open-world driving and building game.",
   "type": "module",
@@ -9,7 +9,7 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "desktop": "electron .",
-    "dist:win": "npm run build && electron-builder --win nsis zip"
+    "dist:win": "npm run build && electron-builder --win nsis zip --publish never"
   },
   "dependencies": {
     "three": "0.187.0"
