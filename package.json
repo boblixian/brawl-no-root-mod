@@ -1,6 +1,6 @@
 {
   "name": "grand-theft-minecraft",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "private": true,
   "description": "An original block-built open-world driving and building game.",
   "type": "module",
